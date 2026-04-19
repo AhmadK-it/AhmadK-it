@@ -1,0 +1,47 @@
+<svg viewBox="0 0 600 200" width="600" height="200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  
+  <defs>
+    <style>
+      /* Importing Dancing Script from Google Fonts as a close, reliable web-font 
+         approximation for a "Davinci italic" script style, as specific local 
+         fonts cannot be guaranteed in portable SVGs. */
+      @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&amp;display=swap');
+
+      .davinci-style-text {
+        font-family: 'Dancing Script', cursive, italic;
+        font-size: 70px;
+        text-anchor: middle;
+        dominant-baseline: middle;
+        
+        /* Setup for the handwriting animation effect */
+        fill: none; /* Ensure center is transparent initially */
+        stroke: #000000; /* Black stroke color */
+        stroke-width: 2px;
+        
+        /* These values create the "dashed line" that is longer than the text path itself */
+        stroke-dasharray: 3000;
+        stroke-dashoffset: 3000;
+        
+        /* The animation definition */
+        animation: handwriting 5s ease-in-out forwards, fillFadeIn 1s ease-in-out 4.5s forwards;
+      }
+
+      /* Animation to draw the stroke segments */
+      @keyframes handwriting {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      
+      /* Optional: Animation to fade in the solid fill color at the end for better readability */
+      @keyframes fillFadeIn {
+        to {
+            fill: #000000;
+        }
+      }
+    </style>
+  </defs>
+  
+  <text x="50%" y="50%" class="davinci-style-text">Ahmad Khadour</text>
+</svg>
